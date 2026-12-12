@@ -8,9 +8,6 @@ import io
 import zipfile
 from datetime import datetime
 
-# =====================================
-# 1. PAGE SETTINGS
-# =====================================
 
 st.set_page_config(
     page_title="PlantCare | Plant Disease Detection",
@@ -19,9 +16,7 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# =====================================
-# 2. MODERN GREEN WEBSITE DESIGN
-# =====================================
+
 
 st.markdown("""
 <style>
@@ -192,9 +187,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-# =====================================
-# 3. PROJECT PATHS
-# =====================================
+
 
 
 
@@ -202,27 +195,23 @@ import os
 import tensorflow as tf
 import streamlit as st
 
-# =====================================
 # 1. PROJECT PATH
-# =====================================
+
 
 BASE_DIR = os.path.dirname(
     os.path.dirname(os.path.abspath(__file__))
 )
 
-# =====================================
-# 2. MODEL PATH
-# =====================================
+
+# 2. MODEL Path
 
 MODEL_PATH = os.path.join(
     BASE_DIR,
     "models",
     "best_mobilenet_plant.keras"
-)
 
-# =====================================
 # 3. LOAD MODEL
-# =====================================
+
 
 @st.cache_resource
 def load_model():
@@ -241,9 +230,9 @@ except Exception as e:
     st.error(f"Error loading model: {e}")
     st.stop()
 
-# =====================================
+
 # 4. LOAD CLASS NAMES
-# =====================================
+
 
 CLASS_NAMES_PATH = os.path.join(
     BASE_DIR,
@@ -260,11 +249,9 @@ with open(CLASS_NAMES_PATH, "r", encoding="utf-8") as file:
         line.strip()
         for line in file
         if line.strip()
-    ]
-
-# =====================================
+ 
 # 5. CHECK CLASS COUNT
-# =====================================
+
 
 if len(class_names) != model.output_shape[-1]:
     st.error(
@@ -275,9 +262,8 @@ if len(class_names) != model.output_shape[-1]:
 
 st.success(f"Successfully loaded {len(class_names)} classes!")
 
-# =====================================
+
 # 7. DISEASE INFORMATION
-# =====================================
 
 disease_info = {
 
@@ -501,12 +487,8 @@ with st.sidebar:
     st.caption(
         "Educational predictions only. "
         "Verify suspected disease with a local agricultural expert."
-    )
-
-
-# =====================================
+   
 # 9. WEBSITE HEADER
-# =====================================
 
 st.markdown(
     '<div class="brand">🌿 PLANTCARE / SMART PLANT HEALTH</div>',
@@ -514,9 +496,10 @@ st.markdown(
 )
 
 
-# =====================================
+
+
 # 10. HOME PAGE
-# =====================================
+
 
 if page == "🏠 Home":
 
@@ -546,9 +529,9 @@ if page == "🏠 Home":
         gap="large"
     )
 
-    # =================================
+    
     # LEFT SIDE - IMAGE UPLOAD
-    # =================================
+  
 
     with left_col:
 
@@ -654,9 +637,9 @@ if page == "🏠 Home":
             )
 
 
-    # =================================
+  
     # RIGHT SIDE - PREDICTION RESULT
-    # =================================
+   
 
     with right_col:
 
@@ -786,9 +769,9 @@ if page == "🏠 Home":
                     min(max(score / 100, 0.0), 1.0)
                 )
 
-            # =================================
+            
             # DOWNLOAD REPORT
-            # =================================
+          
 
             st.markdown(
                 '<div class="section-title">📄 Download Report</div>',
@@ -904,9 +887,9 @@ TOP 3 PREDICTIONS
             """, unsafe_allow_html=True)
 
 
-# =====================================
+
 # 11. ABOUT PROJECT PAGE
-# =====================================
+
 
 elif page == "ℹ️ About Project":
 
@@ -978,12 +961,9 @@ elif page == "ℹ️ About Project":
         "Real-world photos can differ in lighting, background, "
         "camera quality and disease appearance. Do not use "
         "the prediction alone to make crop-treatment decisions."
-    )
-
-
-# =====================================
+    
 # 12. FOOTER
-# =====================================
+
 
 st.markdown("""
 <div class="footer">
